@@ -6,7 +6,9 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "seed:admin": "node src/modules/member1/scripts/seedAdmin.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "test:member1": "node --test tests/member1.integration.test.js"
   },
   "keywords": [],
   "author": "",
