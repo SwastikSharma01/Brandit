@@ -1,6 +1,9 @@
 const express = require("express");
 const cors = require("cors");
 
+const campaignRoutes = require("./modules/member2/campaigns/routes/campaignRoutes");
+const applicationRoutes = require("./modules/member2/applications/routes/applicationRoutes");
+
 const app = express();
 
 // Middleware
@@ -17,5 +20,9 @@ app.get("/", (req, res) => {
         message: "Welcome to BrandIt API"
     });
 });
+
+// API routes
+app.use("/api/campaigns", campaignRoutes);
+app.use("/api", applicationRoutes);
 
 module.exports = app;
