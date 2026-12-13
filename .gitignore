@@ -24,3 +24,6 @@ uploads/
 # Editor files
 .vscode/
 .idea/
+# Allow committing the example env files (variable names only, no secrets)
+!backend/.env.example
+!frontend/.env.example
