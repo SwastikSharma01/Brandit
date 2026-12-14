@@ -3,6 +3,7 @@ const AppError = require("../utils/AppError");
 const { signAccessToken, createResetToken, hashToken } = require("../utils/token");
 const { validateRegister, validateLogin, validateNewPassword } = require("../validators");
 const profileService = require("./profileService");
+const { sendPasswordResetEmail } = require("../utils/email");
 const { USER_STATUS } = require("../constants");
 
 const RESET_TOKEN_TTL_MINUTES = 15;
@@ -87,12 +88,19 @@ const forgotPassword = async (email) => {
     user.passwordResetExpires = new Date(Date.now() + RESET_TOKEN_TTL_MINUTES * 60 * 1000);
     await user.save({ validateBeforeSave: false });
 
-    // TODO(email): send the link by email once an email provider is chosen.
-    // Until then, the link is logged and returned outside production.
     const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
     const resetUrl = `${clientUrl}/reset-password/${rawToken}`;
 
-    if (process.env.NODE_ENV !== "production") {
+    const mailResult = await sendPasswordResetEmail({
+        to: user.email,
+        name: user.name,
+        resetUrl,
+        ttlMinutes: RESET_TOKEN_TTL_MINUTES
+    });
+
+    // If no email provider is configured (or sending failed), fall back to
+    // the console link outside production so the flow is still testable.
+    if (!mailResult.sent && process.env.NODE_ENV !== "production") {
         console.log(`[member1] Password reset link for ${user.email}: ${resetUrl}`);
         result.devResetToken = rawToken;
     }
