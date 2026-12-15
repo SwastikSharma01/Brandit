@@ -1,10 +1,10 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { LogOut, ShieldCheck, UserRound } from "lucide-react";
+import { Bookmark, FileText, LogOut, Megaphone, Search, ShieldCheck, UserRound } from "lucide-react";
 import { useAuth } from "../context/useAuth";
 import { roleLabel } from "../utils/roles";
 
-// Top bar shown on every page. Other members can add their nav links
-// to the `links` list below (coordinate with Member 1).
+// Top bar shown on every page. Links are role-based so each user only
+// sees the features available to them across all four modules.
 export default function AppHeader() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -15,7 +15,19 @@ export default function AppHeader() {
   };
 
   const links = [];
-  if (user?.role === "ADMIN") links.push({ to: "/admin", label: "Admin", icon: ShieldCheck });
+  if (user?.role === "BRAND") {
+    links.push({ to: "/brand/campaigns", label: "My Campaigns", icon: Megaphone });
+    links.push({ to: "/creators", label: "Find Creators", icon: Search });
+    links.push({ to: "/shortlist", label: "Shortlist", icon: Bookmark });
+  }
+  if (user?.role === "CREATOR") {
+    links.push({ to: "/creator/campaigns", label: "Browse Campaigns", icon: Megaphone });
+    links.push({ to: "/creator/applications", label: "My Applications", icon: FileText });
+  }
+  if (user?.role === "ADMIN") {
+    links.push({ to: "/admin", label: "Admin", icon: ShieldCheck });
+    links.push({ to: "/creators", label: "Creators", icon: Search });
+  }
   if (user) links.push({ to: "/profile", label: "Profile", icon: UserRound });
 
   return (
