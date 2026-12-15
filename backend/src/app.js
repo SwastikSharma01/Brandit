@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 
@@ -15,6 +16,11 @@ const matchRoutes = require("./modules/member3/routes/matchRoutes");
 const creatorRoutes = require("./modules/member3/routes/creatorRoutes");
 const shortlistRoutes = require("./modules/member3/routes/shortlistRoutes");
 const reviewRoutes = require("./modules/member3/routes/reviewRoutes");
+
+// Member 4 – Collaboration, Messaging & Payments
+const collaborationRoutes = require("./modules/member4/routes/collaborationRoutes");
+const messageRoutes = require("./modules/member4/routes/messageRoutes");
+const paymentRoutes = require("./modules/member4/routes/paymentRoutes");
 
 const app = express();
 
@@ -42,8 +48,6 @@ app.use("/api/users", userRoutes);
 app.use("/api/admin", adminRoutes);
 
 // API routes – Member 2 & Member 3
-// matchRoutes is mounted first so /api/campaigns/:id/matches resolves before
-// campaignRoutes' generic handlers.
 app.use("/api/campaigns", matchRoutes);
 app.use("/api/campaigns", campaignRoutes);
 app.use("/api", applicationRoutes);
@@ -51,9 +55,12 @@ app.use("/api/creators", creatorRoutes);
 app.use("/api/shortlists", shortlistRoutes);
 app.use("/api/reviews", reviewRoutes);
 
-// Fallback error handler (keep LAST). Module routers handle their own
-// errors; this catches app-level ones such as malformed JSON bodies
-// so clients always get the standard JSON response, never HTML.
+// API routes – Member 4
+app.use("/api/collaborations", collaborationRoutes);
+app.use("/api/messages", messageRoutes);
+app.use("/api/payments", paymentRoutes);
+
+// Fallback error handler (keep LAST).
 app.use((err, req, res, next) => {
     const isBadJson = err.type === "entity.parse.failed";
     const statusCode = isBadJson ? 400 : (err.statusCode || err.status || 500);
@@ -62,7 +69,9 @@ app.use((err, req, res, next) => {
 
     res.status(statusCode).json({
         success: false,
-        message: isBadJson ? "Request body must be valid JSON" : (statusCode >= 500 ? "Internal server error" : err.message),
+        message: isBadJson
+            ? "Request body must be valid JSON"
+            : (statusCode >= 500 ? "Internal server error" : err.message),
         data: null
     });
 });
