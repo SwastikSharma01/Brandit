@@ -47,7 +47,7 @@ export default function RegisterPage() {
   const validate = () => {
     const errs = {};
     if (form.name.trim().length < 2) errs.name = "Enter your full name";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) errs.email = "Enter a valid email";
+    if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(form.email.trim())) errs.email = "Enter a valid email";
     const pw = passwordProblem(form.password);
     if (pw) errs.password = pw;
     if (form.confirmPassword !== form.password) errs.confirmPassword = "Passwords do not match";

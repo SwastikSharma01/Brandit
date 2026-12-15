@@ -4,7 +4,7 @@
 const AppError = require("../utils/AppError");
 const { SELF_REGISTER_ROLES, SOCIAL_PLATFORMS } = require("../constants");
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 const PHONE_RE = /^[+]?[0-9\s-]{7,15}$/;
 
 const isNonEmptyString = (v) => typeof v === "string" && v.trim().length > 0;

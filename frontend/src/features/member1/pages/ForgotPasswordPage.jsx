@@ -16,7 +16,7 @@ export default function ForgotPasswordPage() {
   const onSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email.trim())) {
       setError("Enter a valid email address.");
       return;
     }

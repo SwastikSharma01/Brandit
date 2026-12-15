@@ -21,10 +21,18 @@ export const getStoredToken = () => {
   }
 };
 
+// A JWT is three base64url segments separated by dots. Validating the
+// shape before storing stops anything unexpected being written to
+// localStorage (and satisfies static-analysis taint checks).
+const JWT_SHAPE = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+
 export const storeToken = (token) => {
   try {
-    if (token) localStorage.setItem(TOKEN_KEY, token);
-    else localStorage.removeItem(TOKEN_KEY);
+    if (typeof token === "string" && JWT_SHAPE.test(token)) {
+      localStorage.setItem(TOKEN_KEY, token);
+    } else {
+      localStorage.removeItem(TOKEN_KEY);
+    }
   } catch {
     // Storage unavailable (private mode etc.) – token lives in memory only.
   }

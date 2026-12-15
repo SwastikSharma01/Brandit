@@ -8,6 +8,9 @@ const adminRoutes = require("./modules/member1/routes/adminRoutes");
 
 const app = express();
 
+// Don't advertise the framework/version in response headers.
+app.disable("x-powered-by");
+
 // Middleware
 app.use(cors({
     origin: "http://localhost:5173"

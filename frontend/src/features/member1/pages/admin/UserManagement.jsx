@@ -177,11 +177,11 @@ export default function UserManagement() {
                           className="m1-inline-form"
                           onSubmit={(e) => {
                             e.preventDefault();
-                            changeStatus(u._id, "SUSPENDED", suspending.reason);
+                            void changeStatus(u._id, "SUSPENDED", suspending.reason);
                           }}
                         >
                           <input
-                            autoFocus
+                            ref={(el) => el?.focus()}
                             aria-label={`Reason for suspending ${u.name}`}
                             placeholder="Reason (optional)"
                             value={suspending.reason}
