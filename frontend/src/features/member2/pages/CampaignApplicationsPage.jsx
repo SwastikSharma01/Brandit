@@ -38,6 +38,7 @@ export default function CampaignApplicationsPage() {
   }, [id, status]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadData();
   }, [loadData]);
 
