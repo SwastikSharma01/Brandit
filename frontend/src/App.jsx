@@ -6,6 +6,7 @@ import { useAuth } from "./features/member1/context/useAuth";
 import AppHeader from "./features/member1/components/AppHeader";
 import FullPageLoader from "./features/member1/components/FullPageLoader";
 import { member1Routes } from "./features/member1/routes";
+import { member3Routes } from "./features/member3/routes";
 import { homePathForRole } from "./features/member1/utils/roles";
 import "./features/member1/member1.css";
 
@@ -36,7 +37,8 @@ export default function App() {
           <Routes>
             <Route path="/" element={<HomeRedirect />} />
             {member1Routes()}
-            {/* Member 2 / 3 / 4 routes go here */}
+            {member3Routes()}
+            {/* Member 2 has no frontend routes; Member 4 routes go here */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

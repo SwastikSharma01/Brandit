@@ -1,0 +1,51 @@
+/* Member 3 styles. Scoped under .m3 so other pages are not affected. */
+.m3 { text-align: left; color: var(--text); font-size: 16px; line-height: 1.5; box-sizing: border-box; }
+.m3 *, .m3 *::before, .m3 *::after { box-sizing: inherit; }
+.m3-page { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.m3 h1 { font-size: 28px; margin: 0; color: var(--text-h); }
+.m3 h2 { font-size: 20px; margin: 8px 0 0; color: var(--text-h); }
+.m3 h3 { font-size: 17px; margin: 0; color: var(--text-h); }
+.m3 a { color: var(--accent); }
+.m3-muted { color: var(--text); opacity: 0.85; font-size: 14px; }
+.m3-title-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+.m3-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; align-items: center; }
+.m3 input, .m3 select, .m3 textarea {
+  font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--bg); color: var(--text-h); width: 100%;
+}
+.m3-check { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.m3-check input { width: auto; }
+
+.m3-btn { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; text-decoration: none; display: inline-block; text-align: center; }
+.m3-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.m3 a.m3-btn-primary, .m3-btn-primary { background: var(--accent); color: #fff; }
+.m3-btn-ghost { background: transparent; color: var(--text-h); border-color: var(--border); }
+.m3 a.m3-btn-ghost { color: var(--text-h); }
+.m3-btn-danger { background: #c62828; color: #fff; }
+
+.m3-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.m3-card { position: relative; border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+.m3-card-head { display: flex; gap: 12px; align-items: center; }
+.m3-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.m3-avatar-lg { width: 80px; height: 80px; }
+.m3-avatar-empty { background: var(--accent-bg); color: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 20px; }
+.m3-bio { margin: 0; font-size: 14px; }
+.m3-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.m3-tag { background: var(--accent-bg); color: var(--text-h); padding: 2px 10px; border-radius: 999px; font-size: 13px; margin-right: 4px; text-decoration: none; }
+.m3-stars { color: #e0a000; }
+.m3-score { position: absolute; top: 12px; right: 12px; background: var(--accent); color: #fff; padding: 2px 10px; border-radius: 999px; font-weight: 600; font-size: 14px; }
+.m3-rank { position: absolute; top: 12px; right: 90px; font-weight: 600; color: var(--text-h); }
+.m3-breakdown { font-size: 13px; }
+.m3-breakdown ul { margin: 6px 0 0; padding-left: 18px; }
+.m3-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+
+.m3-detail { border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.m3-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.m3-table th, .m3-table td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--border); }
+.m3-review { border-bottom: 1px solid var(--border); padding: 8px 0; }
+.m3-review p { margin: 4px 0; }
+.m3-form { display: flex; flex-direction: column; gap: 10px; max-width: 480px; margin-top: 16px; }
+.m3-form label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--text-h); }
+.m3-error { background: rgba(198, 40, 40, 0.1); color: #c62828; padding: 10px 14px; border-radius: 8px; }
+.m3-pager { display: flex; gap: 12px; align-items: center; justify-content: center; }
