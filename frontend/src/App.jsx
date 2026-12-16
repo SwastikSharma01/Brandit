@@ -10,6 +10,7 @@ import AppHeader from "./features/member1/components/AppHeader";
 import FullPageLoader from "./features/member1/components/FullPageLoader";
 
 import { member1Routes } from "./features/member1/routes";
+import { member2Routes } from "./features/member2/routes";
 import { member3Routes } from "./features/member3/routes";
 import { member4Routes } from "./features/member4/routes";
 
@@ -60,9 +61,11 @@ export default function App() {
             <Route path="/" element={<HomeRedirect />} />
 
             {member1Routes()}
+            {member2Routes()}
             {member3Routes()}
             {member4Routes()}
 
+            {/* Member 4 (collaboration/messaging/payments) is backend API only */}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

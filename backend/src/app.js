@@ -28,8 +28,11 @@ const app = express();
 app.disable("x-powered-by");
 
 // Middleware
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+    .split(",").map((o) => o.trim());
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: allowedOrigins,
+    credentials: true
 }));
 
 app.use(express.json());
